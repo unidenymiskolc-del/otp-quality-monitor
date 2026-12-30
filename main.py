@@ -1,4 +1,4 @@
-
+import os
 import requests
 from bs4 import BeautifulSoup
 import re
@@ -35,8 +35,34 @@ def get_latest_price():
     return date, price
 
 
+def send_telegram(message):
+    token = os.environ["TELEGRAM_TOKEN"]
+    chat_id = os.environ["TELEGRAM_CHAT_ID"]
+
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+
+    response = requests.post(
+        url,
+        data={
+            "chat_id": chat_id,
+            "text": message
+        },
+        timeout=30
+    )
+
+    response.raise_for_status()
+    print("Telegram üzenet sikeresen elküldve!")
+
+
 if __name__ == "__main__":
     date, price = get_latest_price()
-    print("OTP Quality A")
-    print("Dátum:", date)
-    print("Árfolyam:", price)
+
+    message = (
+        "OTP QUALITY A – TESZTÜZENET\n\n"
+        f"Árfolyam dátuma: {date}\n"
+        f"Aktuális árfolyam: {price:.6f} Ft\n\n"
+        "Az árfolyamfigyelő kapcsolat működik!"
+    )
+
+    print(message)
+    send_telegram(message)
