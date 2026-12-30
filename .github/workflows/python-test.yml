@@ -1,1 +1,24 @@
 
+name: OTP Quality - Tesztfuttatás
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository letöltése
+        uses: actions/checkout@v4
+
+      - name: Python telepítése
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Könyvtárak telepítése
+        run: pip install -r requirements.txt
+
+      - name: OTP árfolyam lekérése
+        run: python main.py
