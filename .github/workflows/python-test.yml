@@ -4,6 +4,8 @@ name: OTP Quality - Tesztfuttatás
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -20,8 +22,10 @@ jobs:
       - name: Könyvtárak telepítése
         run: pip install -r requirements.txt
 
-      - name: OTP árfolyam lekérése és Telegram teszt
+      - name: OTP árfolyam figyelése
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: python main.py
