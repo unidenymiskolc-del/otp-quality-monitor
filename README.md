@@ -1,2 +1,2 @@
 # otp-quality-monitor
-Automatikus OTP árfolyamfigyelés
+Automatikus OTP árfolyamfigyelés mod
