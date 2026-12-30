@@ -134,6 +134,7 @@ def main():
         raise ValueError("A lekért árfolyam régebbi a mentettnél.")
 
     change = ((price - old_price) / old_price) * 100
+    change_stat = ((price - 11.063085) / 11.063085) * 100
 
     message = (
         "OTP QUALITY A – ÚJ ÁRFOLYAM\n\n"
@@ -141,6 +142,7 @@ def main():
         f"Új árfolyam: {price:.6f} Ft\n"
         f"Előző árfolyam: {old_price:.6f} Ft\n"
         f"Változás: {change:+.2f}%"
+        f"Változás_stat: {change_stat:+.2f}%"
     )
 
     send_telegram(message)
