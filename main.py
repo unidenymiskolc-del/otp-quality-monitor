@@ -141,7 +141,7 @@ def main():
         f"Dátum: {date}\n"
         f"Új árfolyam: {price:.6f} Ft\n"
         f"Előző árfolyam: {old_price:.6f} Ft\n"
-        f"Változás: {change:+.2f}%"
+        f"Változás: {change:+.2f}%\n"
         f"Változás_stat: {change_stat:+.2f}%"
     )
 
