@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Teszt
-        run: echo "Az automatikus időzítés működik!"
+        run: echo "A GitHub időzítése működik!"
